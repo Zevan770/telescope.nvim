@@ -443,7 +443,8 @@ end
 ---@param opts telescope.builtin.quickfixhistory.opts: options to pass to the picker
 internal.quickfixhistory = function(opts)
   local qflists = {}
-  for i = 1, 10 do -- (n)vim keeps at most 10 quickfix lists in full
+  local chistory = vim.o.chistory
+  for i = 1, chistory do -- (n)vim keeps at most `chistory` quickfix lists in full
     -- qf weirdness: id = 0 gets id of quickfix list nr
     local qflist = vim.fn.getqflist { nr = i, id = 0, title = true, items = true }
     if not vim.tbl_isempty(qflist.items) then
